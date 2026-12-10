@@ -21,8 +21,10 @@ docker compose up -d
 ```
 
 ## Samples Guides
-- **[Spring Services Core - Sample Application Guide](core/guide.md)**. 
-- **[Spring Services Altcha - Sample Application Guide](altcha/guide.md)**.
-- **[Spring Services Email - Sample Application Guide](email/guide.md)**. 
-- **[Spring Services Storage - Sample Application Guide](storage/guide.md)**.
+- **[Spring Services Core - Sample Application Guide](core/guide.md) `localhost:8081`**. 
+- **[Spring Services Altcha - Sample Application Guide](altcha/guide.md) `localhost:8082`**.
+- **[Spring Services Email - Sample Application Guide](email/guide.md) `localhost:8083`**. 
+- **[Spring Services Storage - Sample Application Guide](storage/guide.md) `localhost:8084`**.
+- **[Spring Services Mcp - Sample Application Guide](mcp/guide.md) `localhost:8085`**.
+
 
