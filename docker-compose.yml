@@ -28,24 +28,34 @@ services:
     networks:
       - spring-services
 
-  keycloak:
-    image: quay.io/keycloak/keycloak:latest
-    command: start-dev --import-realm
-    environment:
-      - KC_DB=postgres
-      - KC_DB_URL=jdbc:postgresql://postgres:5432/service_db
-      - KC_DB_USERNAME=postgres
-      - KC_DB_PASSWORD=password
-      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
-      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+#  keycloak:
+#    image: quay.io/keycloak/keycloak:latest
+#    command: start-dev --import-realm
+#    environment:
+#      - KC_DB=postgres
+#      - KC_DB_URL=jdbc:postgresql://postgres:5432/service_db
+#      - KC_DB_USERNAME=postgres
+#      - KC_DB_PASSWORD=password
+#      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+#      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+#    ports:
+#      - "8080:8080"
+#    depends_on:
+#      - postgres
+#    volumes:
+#      - ./keycloak:/opt/keycloak/data/import
+#    networks:
+#      - spring-services
+
+  mock-oauth2:
+    image: ghcr.io/navikt/mock-oauth2-server
     ports:
       - "8080:8080"
-    depends_on:
-      - postgres
     volumes:
-      - ./keycloak:/opt/keycloak/data/import
-    networks:
-      - spring-services
+      - ./mock-oauth2-config.json:/config.json
+    environment:
+      - JSON_CONFIG_PATH=/config.json
+      - LOG_LEVEL=INFO
 
   mailpit:
     image: axllent/mailpit
