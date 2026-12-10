@@ -4,8 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class StorageSampleApplication {
+public class StorageApplication {
   static void main(String[] args) {
-    SpringApplication.run(StorageSampleApplication.class, args);
+    SpringApplication.run(StorageApplication.class, args);
   }
 }

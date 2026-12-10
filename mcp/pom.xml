@@ -10,7 +10,8 @@
     <artifactId>mcp</artifactId>
     <packaging>jar</packaging>
 
-    <name>mcp</name>
+    <name>Spring Services MCP Sample</name>
+    <description>This module provides example on using the spring-services-mcp</description>
     <url>https://github.com/manishdait/spring-samples-sample/mcp</url>
 
     <dependencies>
@@ -22,12 +23,6 @@
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-mcp</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
         </dependency>
 
         <dependency>

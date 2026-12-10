@@ -8,7 +8,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration(proxyBeanMethods = false)
-public class AppConfig {
+public class Config {
   /**
    * Make the html page publicly available (Note: `GET: /api/altcha/challenge` is public handle by
    * Configuration in altcha module)

@@ -16,7 +16,7 @@ import org.springframework.web.client.support.RestClientAdapter;
 import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 
 @Configuration(proxyBeanMethods = false)
-public class AppConfig {
+public class Config {
   /** TODO: Find better alternative, For now just a workaround for exposing the public endpoint. */
   @Bean
   @Order(0)

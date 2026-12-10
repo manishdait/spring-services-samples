@@ -1,4 +1,4 @@
-package com.example.springsamples.email;
+package com.example.springsamples.storage;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -10,14 +10,14 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration(proxyBeanMethods = false)
-public class AppConfig {
-  /** Make `/api/email` endpoint publicly available */
+public class Config {
+  /** Make `/api/store` endpoint publicly available */
   @Bean
   @Order(0)
   public SecurityFilterChain publicFilterChain(HttpSecurity http) {
-    return http.securityMatcher("/api/email")
+    return http.securityMatcher("/api/store/**")
         .authorizeHttpRequests(request -> {
-          request.requestMatchers("/api/email").permitAll().anyRequest().denyAll();
+          request.requestMatchers("/api/store/**").permitAll().anyRequest().denyAll();
         })
         .csrf(AbstractHttpConfigurer::disable)
         .build();
@@ -29,8 +29,8 @@ public class AppConfig {
     return new OpenAPI()
         .info(
             new Info()
-                .title("Spring Services Email - Sample Application")
+                .title("Spring Services Storage - Sample Application")
                 .description(
-                    "A sample Spring Boot application demonstrating the functionalities provided by Spring Services Email"));
+                    "A sample Spring Boot application demonstrating the functionalities provided by Spring Services Storage"));
   }
 }

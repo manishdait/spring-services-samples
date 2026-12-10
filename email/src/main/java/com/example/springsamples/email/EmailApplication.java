@@ -1,11 +1,11 @@
-package com.example.springsamples.altcha;
+package com.example.springsamples.email;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class AltchaSampleApplication {
+public class EmailApplication {
   static void main(String[] args) {
-    SpringApplication.run(AltchaSampleApplication.class, args);
+    SpringApplication.run(EmailApplication.class, args);
   }
 }

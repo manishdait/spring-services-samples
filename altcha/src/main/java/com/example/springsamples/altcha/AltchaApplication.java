@@ -1,11 +1,11 @@
-package com.example.springsamples.core;
+package com.example.springsamples.altcha;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CoreSampleApplication {
+public class AltchaApplication {
   static void main(String[] args) {
-    SpringApplication.run(CoreSampleApplication.class, args);
+    SpringApplication.run(AltchaApplication.class, args);
   }
 }
