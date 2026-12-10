@@ -11,13 +11,16 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>spring-services-sample</artifactId>
+    <artifactId>spring-services-samples</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>spring-services-sample</name>
-    <description>Samples for using spring-service</description>
+
+    <name>Spring Services Samples</name>
+    <description>Samples for using spring-service modules</description>
     <url>https://github.com/manishdait/spring-samples-sample</url>
+
     <modules>
+        <module>config</module>
         <module>core</module>
         <module>altcha</module>
         <module>email</module>
@@ -47,6 +50,13 @@
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
                 <version>${springdoc.openapi.version}</version>
+            </dependency>
+
+            <!-- Shared configuration for other modules -->
+            <dependency>
+                <groupId>com.example</groupId>
+                <artifactId>config</artifactId>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

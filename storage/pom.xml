@@ -3,16 +3,22 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>spring-services-sample</artifactId>
+        <artifactId>spring-services-samples</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>storage</artifactId>
 
-    <name>storage</name>
+    <name>Spring Services Storage Sample</name>
+    <description>This module provide sample for using the spring-service-storage with s3</description>
     <url>https://github.com/manishdait/spring-samples-sample/storage</url>
 
     <dependencies>
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>config</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-core</artifactId>
@@ -21,12 +27,6 @@
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-storage</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
         </dependency>
 
         <dependency>

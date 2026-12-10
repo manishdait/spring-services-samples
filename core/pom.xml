@@ -3,48 +3,30 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>spring-services-sample</artifactId>
+        <artifactId>spring-services-samples</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>core</artifactId>
 
-    <name>core</name>
+    <name>Spring Services Core Samples</name>
+    <description>This module contain examples on using the spring-services-core</description>
     <url>https://github.com/manishdait/spring-samples-sample/core</url>
 
     <dependencies>
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>config</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-core</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-
-        <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-testcontainers</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>testcontainers-junit-jupiter</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>testcontainers-postgresql</artifactId>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>

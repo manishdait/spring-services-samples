@@ -1,5 +1,7 @@
 package com.example.springsamples.altcha;
 
+import jakarta.validation.constraints.NotBlank;
+
 /**
  * Represents the data submitted through the public contact form.
  *
@@ -7,4 +9,5 @@ package com.example.springsamples.altcha;
  * @param name the name of the person submitting the form
  * @param message the message submitted through the contact form
  */
-public record FormDataDto(String altcha, String name, String message) {}
+public record FormDataDto(
+    @NotBlank String altcha, @NotBlank String name, @NotBlank String message) {}

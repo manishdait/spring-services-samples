@@ -3,16 +3,22 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>spring-services-sample</artifactId>
+        <artifactId>spring-services-samples</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>email</artifactId>
 
-    <name>email</name>
+    <name>Spring Services Email Sample</name>
+    <description>This module provide example on using the spring-services-email</description>
     <url>https://github.com/manishdait/spring-samples-sample/email</url>
 
     <dependencies>
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>config</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-core</artifactId>
@@ -21,12 +27,6 @@
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-email</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
         </dependency>
 
         <dependency>

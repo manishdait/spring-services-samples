@@ -1,32 +1,15 @@
 spring:
+  config:
+    import:
+      - "classpath:application-config.yml"
+
   application:
     name: "spring-service-sample-altcha"
-
-  datasource:
-    driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/service_db
-    username: postgres
-    password: password
-
-  jpa:
-    database: postgresql
-    hibernate:
-      ddl-auto: update
-    properties:
-      jakarta:
-        persistence:
-          create-database-schemas: true
-
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8080/realms/spring-services-samples
 
 openelements:
   altcha:
     enabled: true
-    hmacKey: b46c04ea65064be96aa667328c5ce870139a2ba53033efbf2020486f7e252b92
+    hmacKey: ${ALTCHA_HMAC_KEY:b46c04ea65064be96aa667328c5ce870139a2ba53033efbf2020486f7e252b92}
 
 server:
   port: 8082
