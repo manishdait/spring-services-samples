@@ -2,3 +2,8 @@
 
 This sample shows how to use
 [`spring-services-mcp`](https://github.com/OpenElementsLabs/spring-services/tree/main/spring-services-mcp) 
+
+
+```
+npx @modelcontextprotocol/inspector
+```

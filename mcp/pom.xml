@@ -16,6 +16,10 @@
 
     <dependencies>
         <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>config</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-core</artifactId>
         </dependency>
@@ -23,11 +27,6 @@
         <dependency>
             <groupId>com.open-elements</groupId>
             <artifactId>spring-services-mcp</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
     </dependencies>
 </project>

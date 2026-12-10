@@ -2,27 +2,15 @@
   "interactiveLogin": false,
   "tokenCallbacks": [
     {
-      "issuerId": "default",
+      "issuerId": "my-realm",
       "tokenExpiry": 3600,
       "requestMappings": [
         {
           "requestParam": "grant_type",
-          "match": "authorization_code",
+          "match": "*",
           "claims": {
             "sub": "john-doe-001",
-            "preferred_username": "jhondoe",
-            "name": "John Doe",
-            "email": "john@open-elements.com",
-            "picture": "https://open-elements.com/team/hendrik.jpg",
-            "roles": ["APP-ADMIN", "APP-USER", "IT-ADMIN"]
-          }
-        },
-        {
-          "requestParam": "grant_type",
-          "match": "refresh_token",
-          "claims": {
-            "sub": "john-doe-001",
-            "preferred_username": "jhondoe",
+            "preferred_username": "johndoe",
             "name": "John Doe",
             "email": "john@open-elements.com",
             "picture": "https://open-elements.com/team/hendrik.jpg",

@@ -26,6 +26,7 @@
         <module>email</module>
         <module>mcp</module>
         <module>storage</module>
+        <module>server-events</module>
     </modules>
 
     <properties>
