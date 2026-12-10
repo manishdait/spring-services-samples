@@ -20,7 +20,7 @@ Authorization: Bearer {{auth_token}}
 {
   "title": "Clean Code",
   "author": "Robert C. Martin",
-  "isbn": "97801323508834"
+  "isbn": "9780132350884"
 }
 
 ### Update book (PUT request - JWT Authentication)
@@ -63,7 +63,7 @@ X-API-Key: {{api_key}}
 
 
 ### Get accessToken form keycloak
-POST http://localhost:8080/realms/spring-services-samples/protocol/openid-connect/token
+POST http://localhost:8080/my-realm/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=password&client_id=samples-rest-api&username=jhondoe&password=password

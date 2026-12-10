@@ -14,7 +14,7 @@ import org.springframework.web.service.annotation.PostExchange;
  * <p>Provides operations for obtaining access tokens from the configured Keycloak realm using the
  * OAuth 2.0 token endpoint.
  */
-@HttpExchange(url = "http://localhost:8080/realms/spring-services-samples")
+@HttpExchange(url = "http://localhost:8080/my-realm")
 public interface KeycloakClient {
 
   /**
@@ -28,7 +28,7 @@ public interface KeycloakClient {
    * @return the HTTP response containing the token information
    */
   @PostExchange(
-      url = "/protocol/openid-connect/token",
+      url = "/token",
       contentType = MediaType.APPLICATION_FORM_URLENCODED_VALUE,
       accept = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<Map<String, Object>> getAccessToken(
