@@ -27,14 +27,26 @@
         <module>mcp</module>
         <module>storage</module>
         <module>server-events</module>
+        <module>db-backup</module>
     </modules>
+
+    <repositories>
+        <repository>
+            <id>central-portal-snapshots</id>
+            <name>Central Portal Snapshots</name>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases><enabled>false</enabled></releases>
+            <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+    </repositories>
 
     <properties>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring.services.version>2.0.0</spring.services.version>
+        <spring.services.version>2.1.0-SNAPSHOT</spring.services.version>
         <springdoc.openapi.version>3.2.1</springdoc.openapi.version>
         <spotless.plugin.version>3.11.0</spotless.plugin.version>
+        <spring-boot.run.skip>true</spring-boot.run.skip>
     </properties>
 
     <dependencyManagement>

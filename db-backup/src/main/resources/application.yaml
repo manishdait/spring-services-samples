@@ -1,0 +1,17 @@
+spring:
+  config:
+    import:
+      - "classpath:application-config.yml"
+
+  application:
+    name: "spring-service-sample-db-backup"
+
+openelements:
+  db-backup:
+    enabled: true # default false
+    base-url: ${DB_BACKUP_URL:http://localhost:9090}
+    api-token: ${DB_BACKUP_API_TOKEN:56cad726264e3ed3ff63087766baf26456636dfe47f30c2011f7b9221bdaf0e5}
+    request-timeout: 60s
+
+server:
+  port: 8086

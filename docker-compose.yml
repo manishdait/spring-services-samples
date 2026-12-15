@@ -115,10 +115,41 @@ services:
     networks:
       - spring-services
 
+  db-backup:
+    # OpenElementsLabs db-backup-service (spec 107): an HTTP API in front of pg_dump + S3 upload that the backend's DbBackupClient talks to.
+    image: ghcr.io/openelementslabs/db-backup-service:0.1.1@sha256:1c331a1f33f6003e709e7166ad9d2908a370d514a13325972bfc167e10566548
+    volumes:
+      - db-backup-data:/var/lib/db-backup-service
+    ports:
+      - "9090:8080"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=service_db
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - STORAGE_BACKEND=local
+      - BACKUP_LOCAL_DIR=/var/lib/db-backup-service
+      - API_TOKEN=56cad726264e3ed3ff63087766baf26456636dfe47f30c2011f7b9221bdaf0e5
+      - BACKUP_INTERVAL=${BACKUP_INTERVAL:-24h}
+      - RETENTION_DAYS=${BACKUP_RETENTION_DAYS:-30}
+
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://localhost:8080/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      - postgres
+    networks:
+      - spring-services
+
 volumes:
   pg_data: {}
   pgadmin_data: {}
   record_store_data: {}
+  db-backup-data: {}
 
 networks:
   spring-services:
