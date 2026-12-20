@@ -1,4 +1,4 @@
-package com.example.springsamples.core.controller;
+package com.example.springsamples.core.apikey;
 
 import com.openelements.spring.base.services.apikey.ApiKeyCreateDto;
 import com.openelements.spring.base.services.apikey.ApiKeyCreatedDto;
@@ -27,15 +27,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/api-key")
 @Tag(
-    name = "API Key REST API (JWT Authentication)",
+    name = "Generate ApiKey REST API (JWT Authentication)",
     description =
         "Provides endpoints for creating and managing API keys. All endpoints require JWT-based authentication.")
 @SecurityRequirement(name = "JWT Authentication")
-public class ApiKeyController {
-  private final ApiKeyDataService apiKeyDataService;
+public class GenerateKeyApiController {
+  private final ApiKeyDataService apiKey;
 
-  public ApiKeyController(ApiKeyDataService apiKeyDataService) {
-    this.apiKeyDataService = apiKeyDataService;
+  public GenerateKeyApiController(ApiKeyDataService apiKey) {
+    this.apiKey = apiKey;
   }
 
   /* Note: This will save the user of the access-token to the oe_spring_services.user table */
@@ -100,6 +100,6 @@ public class ApiKeyController {
                             """)))
   })
   public ResponseEntity<ApiKeyCreatedDto> createApiKey(@RequestBody ApiKeyCreateDto request) {
-    return ResponseEntity.status(HttpStatus.CREATED).body(apiKeyDataService.create(request));
+    return ResponseEntity.status(HttpStatus.CREATED).body(apiKey.create(request));
   }
 }

@@ -1,6 +1,5 @@
-package com.example.springsamples.core.dao;
+package com.example.springsamples.core.book;
 
-import com.example.springsamples.core.entity.BookEntity;
 import com.openelements.spring.base.data.WithId;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.UUID;
@@ -23,7 +22,8 @@ public record BookDto(
     @Schema(description = "Title of the book", example = "Clean Code") String title,
     @Schema(description = "Author of the book", example = "Robert C. Martin") String author,
     @Schema(description = "International Standard Book Number (ISBN).", example = "9780132350884")
-        String isbn)
+        String isbn,
+    @Schema(description = "Tag for the book", example = "un-available") String tag)
     implements WithId {
   @Override
   public @Nullable UUID id() {
@@ -31,6 +31,7 @@ public record BookDto(
   }
 
   public static BookDto from(BookEntity book) {
-    return new BookDto(book.id(), book.getTitle(), book.getAuthor(), book.getIsbn());
+    return new BookDto(
+        book.id(), book.getTitle(), book.getAuthor(), book.getIsbn(), book.getTag().getName());
   }
 }

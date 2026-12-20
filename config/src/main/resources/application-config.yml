@@ -19,3 +19,4 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: ${OAUTH2_URi:http://localhost:8080/my-realm}
+          audiences: "spring-services-sample"

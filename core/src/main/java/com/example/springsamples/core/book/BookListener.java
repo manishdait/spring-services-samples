@@ -1,6 +1,5 @@
-package com.example.springsamples.core.listener;
+package com.example.springsamples.core.book;
 
-import com.example.springsamples.core.dao.BookDto;
 import com.openelements.spring.base.events.OnObjectCreate;
 import com.openelements.spring.base.events.OnObjectDelete;
 import com.openelements.spring.base.events.OnObjectUpdate;
@@ -10,16 +9,15 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 /**
- * Event listener that handles lifecycle events for {@link
- * com.example.springsamples.core.entity.BookEntity} entities using the spring-services-core event
- * module.
+ * Event listener that handles lifecycle events for {@link BookEntity} entities using the
+ * spring-services-core event module.
  *
  * <p>Listens for entity creation, update, and deletion events and logs the corresponding entity
  * identifiers. For update events, it also logs the previous entity state when available.
  */
 @Component
-public class BookEntityListener {
-  private static final Logger log = LoggerFactory.getLogger(BookEntityListener.class);
+public class BookListener {
+  private static final Logger log = LoggerFactory.getLogger(BookListener.class);
 
   /** Handles book creation events. */
   @EventListener

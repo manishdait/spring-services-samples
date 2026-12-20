@@ -1,7 +1,5 @@
-package com.example.springsamples.core.controller;
+package com.example.springsamples.core.oauth;
 
-import com.example.springsamples.core.dao.JwtTokenResponseDto;
-import com.example.springsamples.core.service.KeycloakClient;
 import com.openelements.spring.base.problem.ProblemException;
 import com.openelements.spring.base.problem.StandardProblemType;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,16 +26,16 @@ import org.springframework.web.bind.annotation.RestController;
  * Keycloak realm.
  */
 @RestController
-@RequestMapping("/api/public/keycloak")
+@RequestMapping("/api/public/oauth")
 @Tag(
-    name = "Keycloak Authentication API",
+    name = "Auth Client",
     description =
         "Provides an endpoint for obtaining JWT access tokens for pre-define user in Keycloak.")
-public class KeycloakAuthController {
-  final KeycloakClient keycloakClient;
+public class OAuth2ApiController {
+  private final OAuth2Client authClient;
 
-  public KeycloakAuthController(KeycloakClient keycloakClient) {
-    this.keycloakClient = keycloakClient;
+  public OAuth2ApiController(OAuth2Client authClient) {
+    this.authClient = authClient;
   }
 
   /**
@@ -60,7 +58,7 @@ public class KeycloakAuthController {
         content =
             @Content(
                 mediaType = MediaType.APPLICATION_JSON_VALUE,
-                schema = @Schema(implementation = JwtTokenResponseDto.class),
+                schema = @Schema(implementation = JwtDto.class),
                 examples =
                     @ExampleObject(
                         name = "Successful authentication",
@@ -71,19 +69,19 @@ public class KeycloakAuthController {
                             }
                             """)))
   })
-  public ResponseEntity<JwtTokenResponseDto> getJwtToken() {
+  public ResponseEntity<JwtDto> getJwtToken() {
     final MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
     formData.add("grant_type", "password");
     formData.add("client_id", "samples-rest-api");
     formData.add("username", "jhondoe");
     formData.add("password", "password");
 
-    var res = keycloakClient.getAccessToken(formData);
+    var res = authClient.getAccessToken(formData);
     if (res.getStatusCode() != HttpStatus.OK) {
       throw new ProblemException(StandardProblemType.FORBIDDEN, "Unable to get the jwt token");
     }
 
     return ResponseEntity.status(HttpStatus.OK)
-        .body(new JwtTokenResponseDto((String) res.getBody().getOrDefault("access_token", "")));
+        .body(new JwtDto((String) res.getBody().getOrDefault("access_token", "")));
   }
 }

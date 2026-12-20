@@ -1,7 +1,5 @@
-package com.example.springsamples.core.controller;
+package com.example.springsamples.core.book;
 
-import com.example.springsamples.core.dao.BookDto;
-import com.example.springsamples.core.service.BookService;
 import com.openelements.spring.base.problem.ProblemException;
 import com.openelements.spring.base.problem.StandardProblemType;
 import io.swagger.v3.oas.annotations.Operation;
@@ -41,10 +39,10 @@ import org.springframework.web.bind.annotation.RestController;
     description =
         "Sample REST endpoints for managing books. All endpoints are secured using JWT-based authentication.")
 @SecurityRequirement(name = "JWT Authentication")
-public class BookController {
-  private final BookService bookService;
+public class BookApiController {
+  private final BookDataService bookService;
 
-  public BookController(BookService bookService) {
+  public BookApiController(BookDataService bookService) {
     this.bookService = bookService;
   }
 
@@ -359,7 +357,8 @@ public class BookController {
                             """)))
   })
   public ResponseEntity<BookDto> updateBook(@PathVariable UUID id, @RequestBody BookDto request) {
-    var updateRequest = new BookDto(id, request.title(), request.author(), request.isbn());
+    var updateRequest =
+        new BookDto(id, request.title(), request.author(), request.isbn(), request.tag());
     return ResponseEntity.status(HttpStatus.OK).body(bookService.save(updateRequest));
   }
 

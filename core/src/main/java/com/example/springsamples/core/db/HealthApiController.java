@@ -1,6 +1,5 @@
-package com.example.springsamples.core.controller;
+package com.example.springsamples.core.db;
 
-import com.example.springsamples.core.dao.DbHealthDao;
 import com.openelements.spring.base.data.DbHealthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -23,14 +22,15 @@ import org.springframework.web.bind.annotation.RestController;
  * for APIs that are accessible without authentication or authorization.
  */
 @RestController
-@RequestMapping("/api/public")
+@RequestMapping("/api/db")
 @Tag(
-    name = "Public REST API (No Authentication)",
-    description = "Public Controller – Exposes REST endpoints without requiring authentication.")
-public class PublicController {
+    name = "DB Health REST API (No Authentication Public Endpoint)",
+    description =
+        "DB Health API Controller – Exposes REST endpoints without requiring authentication.")
+public class HealthApiController {
   private final DbHealthService dbHealthService;
 
-  public PublicController(@NonNull DbHealthService dbHealthService) {
+  public HealthApiController(@NonNull DbHealthService dbHealthService) {
     Objects.requireNonNull(dbHealthService, "dbHealthService must not be null");
     this.dbHealthService = dbHealthService;
   }
@@ -39,7 +39,7 @@ public class PublicController {
    * Public endpoint to check db-health, using {@link DbHealthService} provided by the
    * spring-services-core
    */
-  @GetMapping("/db-health")
+  @GetMapping("/health")
   @Operation(
       summary = "Check database health",
       description = "Checks the database connectivity and returns its current health status")
@@ -50,14 +50,14 @@ public class PublicController {
         content =
             @Content(
                 mediaType = MediaType.APPLICATION_JSON_VALUE,
-                schema = @Schema(implementation = DbHealthDao.class),
+                schema = @Schema(implementation = HealthDto.class),
                 examples = {
                   @ExampleObject(name = "Healthy", value = "{\"isHealthy\": true}"),
                   @ExampleObject(name = "Unhealthy", value = "{\"isHealthy\": false}")
                 }))
   })
-  public ResponseEntity<DbHealthDao> getDbHealth() {
+  public ResponseEntity<HealthDto> getDbHealth() {
     return ResponseEntity.status(HttpStatus.OK)
-        .body(new DbHealthDao(dbHealthService.isDatabaseReachable()));
+        .body(new HealthDto(dbHealthService.isDatabaseReachable()));
   }
 }

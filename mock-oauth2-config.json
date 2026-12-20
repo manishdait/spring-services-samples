@@ -10,6 +10,7 @@
           "match": "*",
           "claims": {
             "sub": "john-doe-001",
+            "aud": ["spring-services-sample"],
             "preferred_username": "johndoe",
             "name": "John Doe",
             "email": "john@open-elements.com",

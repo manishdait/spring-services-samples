@@ -1,4 +1,4 @@
-package com.example.springsamples.core.service;
+package com.example.springsamples.core.oauth;
 
 import java.util.Map;
 import org.springframework.http.MediaType;
@@ -15,7 +15,7 @@ import org.springframework.web.service.annotation.PostExchange;
  * OAuth 2.0 token endpoint.
  */
 @HttpExchange(url = "http://localhost:8080/my-realm")
-public interface KeycloakClient {
+public interface OAuth2Client {
 
   /**
    * Requests an access token from the Keycloak token endpoint.

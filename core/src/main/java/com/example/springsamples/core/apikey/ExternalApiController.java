@@ -1,7 +1,7 @@
-package com.example.springsamples.core.controller;
+package com.example.springsamples.core.apikey;
 
-import com.example.springsamples.core.dao.BookDto;
-import com.example.springsamples.core.service.BookService;
+import com.example.springsamples.core.book.BookDataService;
+import com.example.springsamples.core.book.BookDto;
 import com.openelements.spring.base.problem.ProblemException;
 import com.openelements.spring.base.problem.StandardProblemType;
 import io.swagger.v3.oas.annotations.Operation;
@@ -36,10 +36,10 @@ import org.springframework.web.bind.annotation.RestController;
     name = "External Book API (API-Key Authentication)",
     description =
         "Provides external book-related REST endpoints, All endpoints are secured using API key authentication via the X-API-Key header.")
-public class ExternalController {
-  private final BookService bookService;
+public class ExternalApiController {
+  private final BookDataService bookService;
 
-  public ExternalController(BookService bookService) {
+  public ExternalApiController(BookDataService bookService) {
     this.bookService = bookService;
   }
 

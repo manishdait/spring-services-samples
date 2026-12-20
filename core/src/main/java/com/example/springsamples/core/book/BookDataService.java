@@ -1,8 +1,6 @@
-package com.example.springsamples.core.service;
+package com.example.springsamples.core.book;
 
-import com.example.springsamples.core.dao.BookDto;
-import com.example.springsamples.core.entity.BookEntity;
-import com.example.springsamples.core.repository.BookRepository;
+import com.example.springsamples.core.tags.TagService;
 import com.openelements.spring.base.data.AbstractDbBackedDataService;
 import com.openelements.spring.base.data.EntityRepository;
 import com.openelements.spring.base.problem.ProblemException;
@@ -19,17 +17,21 @@ import org.springframework.stereotype.Service;
  * contain CRUD operations, entity-to-DTO mapping, and entity lifecycle event publishing.
  */
 @Service
-public class BookService extends AbstractDbBackedDataService<BookEntity, BookDto> {
+public class BookDataService extends AbstractDbBackedDataService<BookEntity, BookDto> {
   private final BookRepository repository;
+  private final TagService tagService;
 
   /** Creates a book service with the required repository and event publisher */
-  public BookService(
-      @NonNull BookRepository repository, @NonNull ApplicationEventPublisher eventPublisher) {
+  public BookDataService(
+      @NonNull BookRepository repository,
+      @NonNull TagService tagService,
+      @NonNull ApplicationEventPublisher eventPublisher) {
     Objects.requireNonNull(repository, "repository must not be null");
     Objects.requireNonNull(eventPublisher, "eventPublisher must not be null");
 
     super(eventPublisher);
     this.repository = repository;
+    this.tagService = tagService;
   }
 
   @Override
@@ -46,6 +48,7 @@ public class BookService extends AbstractDbBackedDataService<BookEntity, BookDto
     entity.setAuthor(data.author());
     entity.setTitle(data.title());
     entity.setIsbn(data.isbn());
+    entity.setTag(tagService.findByNameOrThrow(data.tag()));
   }
 
   @Override

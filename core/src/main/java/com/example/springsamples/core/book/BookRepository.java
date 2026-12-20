@@ -1,6 +1,5 @@
-package com.example.springsamples.core.repository;
+package com.example.springsamples.core.book;
 
-import com.example.springsamples.core.entity.BookEntity;
 import com.openelements.spring.base.data.EntityRepository;
 
 /**

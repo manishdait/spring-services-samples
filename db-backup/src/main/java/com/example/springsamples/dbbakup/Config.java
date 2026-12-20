@@ -11,9 +11,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration(proxyBeanMethods = false)
 public class Config {
-  /**
-   * Configure `/api/backups` endpoints publicly available.
-   */
+  /** Configure `/api/backups` endpoints publicly available. */
   @Bean
   @Order(0)
   public SecurityFilterChain publicFilterChain(HttpSecurity http) {

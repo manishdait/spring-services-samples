@@ -1,4 +1,4 @@
-package com.example.springsamples.core.dao;
+package com.example.springsamples.core.db;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -7,5 +7,5 @@ import io.swagger.v3.oas.annotations.media.Schema;
  *
  * @param isHealthy indicated whether database is healthy
  */
-public record DbHealthDao(
+public record HealthDto(
     @Schema(description = "Indicates whether the database is healthy") boolean isHealthy) {}

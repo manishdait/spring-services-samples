@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
  *
  * <p>The client is autoconfigured by {@code spring-services-dbbackup} once {@code
  * openelements.db-backup.enabled=true} is set.
- *
  */
 @Service
 public class BackupService {
