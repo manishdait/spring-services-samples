@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/api-key")
 @Tag(
-    name = "Generate ApiKey REST API (JWT Authentication)",
+    name = "ApiKey REST API (JWT Authentication)",
     description =
         "Provides endpoints for creating and managing API keys. All endpoints require JWT-based authentication.")
 @SecurityRequirement(name = "JWT Authentication")
