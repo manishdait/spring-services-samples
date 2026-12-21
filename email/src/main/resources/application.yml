@@ -1,10 +1,32 @@
 spring:
   config:
     import:
-      - "classpath:application-config.yml"
+      - "optional:classpath:.env.[properties]"
 
   application:
     name: "spring-service-sample-email"
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/service_db}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:password}
+
+  jpa:
+    database: postgresql
+    hibernate:
+      ddl-auto: update
+    properties:
+      jakarta:
+        persistence:
+          create-database-schemas: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_URI:http://localhost:8080/my-realm}
+          audiences: "spring-services-sample"
 
   mail:
     host: ${SMTP_HOST:localhost}
@@ -17,6 +39,11 @@ spring:
           auth: true
           starttls:
             enable: false
+
+springdoc:
+  swagger-ui:
+    tags-sorter: alpha
+    operations-sorter: method
 
 # Module set prefix as `open-elements.email.*` but spring resolve this
 openelements:

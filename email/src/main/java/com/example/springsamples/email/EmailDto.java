@@ -11,7 +11,7 @@ import jakarta.validation.constraints.NotBlank;
  * @param body the content of the email
  */
 @Schema(description = "Request containing the details required to send an email")
-public record EmailRequest(
+public record EmailDto(
     @NotBlank @Schema(
             description = "Email address of the recipient",
             example = "user@example.com",

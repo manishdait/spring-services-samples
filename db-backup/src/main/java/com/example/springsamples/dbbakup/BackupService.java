@@ -27,12 +27,12 @@ public class BackupService {
   }
 
   /** Get Health and {@code /info} metadata (unauthenticated endpoint) */
-  public Status getStatus() {
+  public StatusDto getStatus() {
     if (!client.isHealthy()) {
-      return new Status(false, null);
+      return new StatusDto(false, null);
     }
 
-    return new Status(true, client.getInfo());
+    return new StatusDto(true, client.getInfo());
   }
 
   /** Starts a new backup job or returns the job that is already running. */

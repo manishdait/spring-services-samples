@@ -20,7 +20,6 @@
     <url>https://github.com/manishdait/spring-samples-sample</url>
 
     <modules>
-        <module>config</module>
         <module>core</module>
         <module>altcha</module>
         <module>email</module>
@@ -31,15 +30,15 @@
         <module>tenant</module>
     </modules>
 
-<!--    <repositories>-->
-<!--        <repository>-->
-<!--            <id>central-portal-snapshots</id>-->
-<!--            <name>Central Portal Snapshots</name>-->
-<!--            <url>https://central.sonatype.com/repository/maven-snapshots/</url>-->
-<!--            <releases><enabled>false</enabled></releases>-->
-<!--            <snapshots><enabled>true</enabled></snapshots>-->
-<!--        </repository>-->
-<!--    </repositories>-->
+    <repositories>
+        <repository>
+            <id>central-portal-snapshots</id>
+            <name>Central Portal Snapshots</name>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases><enabled>false</enabled></releases>
+            <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+    </repositories>
 
     <properties>
         <java.version>25</java.version>
@@ -47,7 +46,6 @@
         <spring.services.version>2.1.0-SNAPSHOT</spring.services.version>
         <springdoc.openapi.version>3.2.1</springdoc.openapi.version>
         <spotless.plugin.version>3.11.0</spotless.plugin.version>
-        <spring-boot.run.skip>true</spring-boot.run.skip>
     </properties>
 
     <dependencyManagement>

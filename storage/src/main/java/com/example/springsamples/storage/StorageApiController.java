@@ -34,10 +34,10 @@ import org.springframework.web.multipart.MultipartFile;
 @Tag(
     name = "Storage",
     description = "Provides endpoints for uploading, downloading, and deleting files")
-public class StorageController {
+public class StorageApiController {
   private final StorageService storageService;
 
-  public StorageController(StorageService storageService) {
+  public StorageApiController(StorageService storageService) {
     this.storageService = storageService;
   }
 

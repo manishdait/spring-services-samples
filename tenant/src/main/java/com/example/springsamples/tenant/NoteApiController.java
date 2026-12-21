@@ -23,8 +23,9 @@ public class NoteApiController {
     this.noteService = noteService;
   }
 
-  @PostMapping()
+  @PostMapping
   public ResponseEntity<NoteDto> createNote(@RequestBody NoteCreateDto request) {
-    return ResponseEntity.status(HttpStatus.CREATED).body(noteService.save(new NoteDto(null, request.title(), null, null)));
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(noteService.save(new NoteDto(null, request.title(), null, null)));
   }
 }

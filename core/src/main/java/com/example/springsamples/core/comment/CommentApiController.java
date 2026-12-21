@@ -7,6 +7,7 @@ import com.openelements.spring.base.services.comment.CommentDto;
 import com.openelements.spring.base.services.comment.CommentService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.UUID;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,8 +21,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/comments")
@@ -44,7 +43,12 @@ public class CommentApiController {
 
   @GetMapping("/{id}")
   public ResponseEntity<CommentDto> getCommentById(@PathVariable UUID id) {
-    var comment = commentService.findById(id).orElseThrow(() -> new ProblemException(StandardProblemType.NOT_FOUND, "No comment found with id: " + id));
+    var comment =
+        commentService
+            .findById(id)
+            .orElseThrow(() ->
+                new ProblemException(
+                    StandardProblemType.NOT_FOUND, "No comment found with id: " + id));
     return ResponseEntity.ok().body(comment);
   }
 

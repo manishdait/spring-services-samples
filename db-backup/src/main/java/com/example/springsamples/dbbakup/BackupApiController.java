@@ -32,10 +32,10 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
     name = "DB Backup",
     description =
         "Triggers, lists and downloads PostgreSQL backups through the db-backup-service sidecar")
-public class BackupController {
+public class BackupApiController {
   private final BackupService backupService;
 
-  public BackupController(BackupService backupService) {
+  public BackupApiController(BackupService backupService) {
     this.backupService = backupService;
   }
 
@@ -47,7 +47,7 @@ public class BackupController {
           "Checks the sidecar's health probe and returns its version, pg_dump version, retention,"
               + " backup interval and the age of the last successful backup.")
   @ApiResponses({@ApiResponse(responseCode = "200", description = "Status returned")})
-  public Status getStatus() {
+  public StatusDto getStatus() {
     return backupService.getStatus();
   }
 

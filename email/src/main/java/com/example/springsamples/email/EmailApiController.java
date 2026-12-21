@@ -15,10 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/email")
 @Tag(name = "Email", description = "Provides an endpoints for sending emails")
-public class EmailController {
+public class EmailApiController {
   private final EmailService emailService;
 
-  public EmailController(EmailService emailService) {
+  public EmailApiController(EmailService emailService) {
     this.emailService = emailService;
   }
 
@@ -36,7 +36,7 @@ public class EmailController {
     @ApiResponse(responseCode = "200", description = "Email sent successfully"),
     @ApiResponse(responseCode = "500", description = "Failed to send email")
   })
-  public ResponseEntity<Void> sendMail(@RequestBody EmailRequest request) {
+  public ResponseEntity<Void> sendMail(@RequestBody EmailDto request) {
     emailService.sendEmail(request.to(), request.subject(), request.body());
     return ResponseEntity.status(HttpStatus.OK).build();
   }

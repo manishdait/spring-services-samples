@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/form")
-public class FormController {
+public class FormApiController {
   private final AltchaService altchaService;
 
-  public FormController(AltchaService altchaService) {
+  public FormApiController(AltchaService altchaService) {
     this.altchaService = altchaService;
   }
 
@@ -30,7 +30,7 @@ public class FormController {
    * @return {@code 202 Accepted} if the form submission is accepted
    */
   @PostMapping
-  public ResponseEntity<Void> handleFormData(@Valid @RequestBody FormDataDto request) {
+  public ResponseEntity<Void> handleFormData(@Valid @RequestBody FormDto request) {
     altchaService.requireVerified(request.altcha());
     return ResponseEntity.accepted().build();
   }

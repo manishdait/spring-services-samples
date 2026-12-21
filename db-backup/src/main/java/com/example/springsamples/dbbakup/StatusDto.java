@@ -9,4 +9,4 @@ import org.jspecify.annotations.Nullable;
  * @param healthy {@code true} when the sidecar's {@code /health} probe answers {@code 2xx}
  * @param info the sidecar's {@code /info} metadata, or {@code null} when it is not healthy
  */
-public record Status(boolean healthy, @Nullable BackupServiceInfo info) {}
+public record StatusDto(boolean healthy, @Nullable BackupServiceInfo info) {}
