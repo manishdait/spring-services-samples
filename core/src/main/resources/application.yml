@@ -28,6 +28,11 @@ spring:
           issuer-uri: ${OAUTH2_URI:http://localhost:8080/my-realm}
           audiences: "spring-services-sample"
 
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+
 springdoc:
   swagger-ui:
     tags-sorter: alpha

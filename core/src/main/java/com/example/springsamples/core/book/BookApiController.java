@@ -2,6 +2,7 @@ package com.example.springsamples.core.book;
 
 import com.openelements.spring.base.problem.ProblemException;
 import com.openelements.spring.base.problem.StandardProblemType;
+import com.openelements.spring.base.services.user.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -41,9 +42,11 @@ import org.springframework.web.bind.annotation.RestController;
 @SecurityRequirement(name = "JWT Authentication")
 public class BookApiController {
   private final BookDataService bookService;
+  private final UserService userService;
 
-  public BookApiController(BookDataService bookService) {
+  public BookApiController(BookDataService bookService, UserService userService) {
     this.bookService = bookService;
+    this.userService = userService;
   }
 
   /**
@@ -275,6 +278,7 @@ public class BookApiController {
                             """)))
   })
   public ResponseEntity<BookDto> createBook(@RequestBody BookDto request) {
+    userService.getCurrentUser();
     return ResponseEntity.status(HttpStatus.CREATED).body(bookService.save(request));
   }
 
