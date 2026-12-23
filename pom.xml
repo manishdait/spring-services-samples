@@ -28,6 +28,7 @@
         <module>server-events</module>
         <module>db-backup</module>
         <module>tenant</module>
+      <module>scim</module>
     </modules>
 
 <!--    <repositories>-->

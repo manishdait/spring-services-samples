@@ -1,0 +1,24 @@
+### Create a User (POST - Require SCIM_TOKEN)
+POST http://localhost:8088/scim/v2/Users
+Authorization: Bearer 8465f262c8e64aa1aad97d43abfd4b08cc7efaf046e9c1722d54433655ac10af
+Content-Type: application/scim+json
+
+{
+  "schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],
+  "userName":"alice",
+  "externalId":"ext-1",
+  "displayName":"Alice",
+  "emails":[
+    {
+      "value":"alice@example.com",
+      "primary":true
+    }
+  ],
+  "active":true
+}
+
+
+### List Users (GET - Require SCIM_TOKEN)
+GET http://localhost:8088/scim/v2/Users
+Authorization: Bearer 8465f262c8e64aa1aad97d43abfd4b08cc7efaf046e9c1722d54433655ac10af
+

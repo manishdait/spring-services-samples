@@ -26,5 +26,7 @@ docker compose up -d
 - **[Spring Services Email - Sample Application Guide](email/guide.md) `localhost:8083`**. 
 - **[Spring Services Storage - Sample Application Guide](storage/guide.md) `localhost:8084`**.
 - **[Spring Services Mcp - Sample Application Guide](mcp/guide.md) `localhost:8085`**.
-
+- **[Spring Services DB Backup - Sample Application Guide](#) `localhost:8086`**.
+- **[Spring Services Tenant - Sample Application Guide](#) `localhost:8087`**.
+- **[Spring Services SCIM - Sample Application Guide](#) `localhost:8088`**.
 

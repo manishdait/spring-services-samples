@@ -8,14 +8,10 @@
   </parent>
 
   <artifactId>tenant</artifactId>
-  <packaging>jar</packaging>
 
-  <name>tenant</name>
-  <url>http://maven.apache.org</url>
-
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
+  <name>Spring Services Tenant Sample</name>
+  <description>This module provide sample for using the spring-services-tenant</description>
+  <url>https://github.com/manishdait/spring-samples-sample/tenant</url>
 
   <dependencies>
     <dependency>
